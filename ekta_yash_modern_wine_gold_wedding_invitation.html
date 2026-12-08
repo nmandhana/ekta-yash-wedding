@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Ekta &amp; Yash — Wedding Invitation</title>
+
+  <!-- Modern Editorial Calligraphy, Serif & Devanagari Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500&family=Noto+Serif+Devanagari:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --wine-burgundy: #4B081B;
+      --wine-deep: #320411;
+      --wine-velvet: #5B0C22;
+      --warm-cream: #FAF3E6;
+      --cream-soft: #F5EBD7;
+      --champagne-gold: #E4C580;
+      --antique-gold: #C69C4B;
+      --warm-ivory-text: #F7EEDB;
+      --muted-champagne: #DFC89A;
+      --ink-burgundy: #3D0A18;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #21030B;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      color: var(--ink-burgundy);
+      background: radial-gradient(circle at 50% 0%, #3A0614 0%, #1F030B 65%, #130106 100%);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-calligraphy { font-family: 'Great Vibes', cursive; }
+    .font-editorial { font-family: 'Cormorant Garamond', serif; }
+    .font-cinzel { font-family: 'Cinzel', serif; }
+    .font-sans-modern { font-family: 'Montserrat', sans-serif; }
+    .font-devanagari { font-family: 'Noto Serif Devanagari', serif; }
+
+    /* Mobile-First Centered Modern Invitation Canvas */
+    .invite-shell {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      background-color: var(--warm-cream);
+      box-shadow:
+        0 28px 90px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(228, 197, 128, 0.25);
+      overflow-x: hidden;
+    }
+
+    /* Subtle Mandala Tile Background on Cream Surfaces */
+    .cream-mandala-surface {
+      background-color: var(--warm-cream);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23D6AF5C' stroke-width='0.6' stroke-opacity='0.24'%3E%3Ccircle cx='80' cy='80' r='68'/%3E%3Ccircle cx='80' cy='80' r='52'/%3E%3Ccircle cx='80' cy='80' r='34'/%3E%3Ccircle cx='80' cy='80' r='14'/%3E%3Cpath d='M80 12 Q94 44 80 80 Q66 44 80 12 Z'/%3E%3Cpath d='M80 148 Q94 116 80 80 Q66 116 80 148 Z'/%3E%3Cpath d='M12 80 Q44 94 80 80 Q44 66 12 80 Z'/%3E%3Cpath d='M148 80 Q116 94 80 80 Q116 66 148 80 Z'/%3E%3Cpath d='M32 32 Q62 46 80 80 Q46 62 32 32 Z'/%3E%3Cpath d='M128 32 Q98 46 80 80 Q114 62 128 32 Z'/%3E%3Cpath d='M32 128 Q62 114 80 80 Q46 98 32 128 Z'/%3E%3Cpath d='M128 128 Q98 114 80 80 Q114 98 128 128 Z'/%3E%3Ccircle cx='0' cy='0' r='44'/%3E%3Ccircle cx='160' cy='0' r='44'/%3E%3Ccircle cx='0' cy='160' r='44'/%3E%3Ccircle cx='160' cy='160' r='44'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 160px 160px;
+    }
+
+    /* Gentle Swaying Lantern Animation */
+    @keyframes lanternSwaySlow {
+      0%, 100% { transform: rotate(-1.6deg); }
+      50% { transform: rotate(1.6deg); }
+    }
+    @keyframes lanternSwayAlt {
+      0%, 100% { transform: rotate(1.4deg); }
+      50% { transform: rotate(-1.4deg); }
+    }
+    @keyframes lanternPulse {
+      0%, 100% { opacity: 0.78; }
+      50% { opacity: 1; }
+    }
+
+    .lantern-sway-a {
+      transform-origin: top center;
+      animation: lanternSwaySlow 4.4s ease-in-out infinite;
+    }
+    .lantern-sway-b {
+      transform-origin: top center;
+      animation: lanternSwayAlt 5.1s ease-in-out infinite;
+    }
+    .lantern-core-glow {
+      animation: lanternPulse 3.6s ease-in-out infinite;
+    }
+
+    /* Couple Portrait Frame (Matched to 582x672 Photo Proportions) + Scratch Overlay */
+    .portrait-square-outer {
+      position: relative;
+      width: min(312px, 84vw);
+      aspect-ratio: 582 / 672;
+      margin: 0 auto;
+      padding: 10px;
+      border-radius: 18px;
+      background: linear-gradient(155deg, #F8E8C4 0%, #C69C4B 52%, #8C6322 100%);
+      box-shadow:
+        0 20px 48px rgba(50, 4, 17, 0.22),
+        0 0 0 1px rgba(228, 197, 128, 0.5);
+    }
+
+    .portrait-square-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 11px;
+      overflow: hidden;
+      background: #4B081B;
+    }
+
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 15;
+      cursor: none;
+      touch-action: none;
+      transition: opacity 0.65s ease;
+    }
+    #scratch-canvas.is-cleared {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Realistic Interactive Scratch Coin */
+    .scratch-coin {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      z-index: 22;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.45s ease;
+      filter: drop-shadow(0 8px 12px rgba(42, 10, 18, 0.42));
+      will-change: left, top, transform;
+    }
+    .scratch-coin.is-idle {
+      animation: coinIdleFloat 2.8s ease-in-out infinite;
+    }
+    .scratch-coin.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    @keyframes coinIdleFloat {
+      0%, 100% { transform: translate(-50%, -50%) rotate(-12deg) scale(1); }
+      50% { transform: translate(-50%, -56%) rotate(-4deg) scale(1.04); }
+    }
+
+    /* Interactive Click/Tap Petal Shower Particles */
+    .petal-particle {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 80;
+      will-change: transform, opacity;
+    }
+
+    /* Modern Itinerary Vertical Stem & Lotus Nodes */
+    .itinerary-track {
+      position: relative;
+    }
+    .itinerary-track::before {
+      content: "";
+      position: absolute;
+      top: 18px;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1px;
+      background: linear-gradient(
+        180deg,
+        rgba(198, 156, 75, 0.25) 0%,
+        rgba(198, 156, 75, 0.85) 12%,
+        rgba(198, 156, 75, 0.85) 88%,
+        rgba(198, 156, 75, 0.25) 100%
+      );
+    }
+
+    .event-card-modern {
+      position: relative;
+      z-index: 10;
+      background: linear-gradient(180deg, rgba(255, 252, 246, 0.96) 0%, rgba(250, 243, 230, 0.96) 100%);
+      border: 1px solid rgba(198, 156, 75, 0.45);
+      border-radius: 16px;
+      box-shadow: 0 10px 28px rgba(75, 8, 27, 0.06);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+    }
+
+    .event-card-modern:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(75, 8, 27, 0.11);
+    }
+
+    /* Smooth Scroll Entrance */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Floating Ambient Music Equalizer */
+    .music-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 12px;
+    }
+    .music-bars span {
+      display: block;
+      width: 1.5px;
+      height: 4px;
+      background-color: var(--champagne-gold);
+      border-radius: 1px;
+      transition: height 0.25s ease;
+    }
+    .is-playing .music-bars span:nth-child(1) { animation: barBounce 0.8s ease-in-out infinite alternate; }
+    .is-playing .music-bars span:nth-child(2) { animation: barBounce 0.55s ease-in-out infinite alternate 0.15s; }
+    .is-playing .music-bars span:nth-child(3) { animation: barBounce 0.9s ease-in-out infinite alternate 0.08s; }
+    .is-playing .music-bars span:nth-child(4) { animation: barBounce 0.65s ease-in-out infinite alternate 0.22s; }
+
+    @keyframes barBounce {
+      0% { height: 3px; }
+      100% { height: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="invite-shell">
+
+    <!-- ===================================================================
+         SECTION 1: DIRECT-ENTRY WINE-BURGUNDY SCALLOPED ARCH HERO
+    ==================================================================== -->
+    <section class="relative cream-mandala-surface overflow-hidden pb-6" aria-label="Wedding Invitation Hero">
+
+      <!-- SVG Reusable Botanical & Lantern Definitions -->
+      <svg class="w-0 h-0 absolute" aria-hidden="true">
+        <defs>
+          <!-- Glowing Warm Lantern Core Gradient -->
+          <radialGradient id="lanternGlowHalo" cx="50%" cy="55%" r="50%">
+            <stop offset="0%" stop-color="#FFF7D6" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="#F2C86B" stop-opacity="0.38" />
+            <stop offset="100%" stop-color="#F2C86B" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="lanternBrass" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#B88735" />
+            <stop offset="45%" stop-color="#F5DC9B" />
+            <stop offset="100%" stop-color="#9B6E24" />
+          </linearGradient>
+          <linearGradient id="lanternGlass" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFFBE8" />
+            <stop offset="55%" stop-color="#FBE09C" />
+            <stop offset="100%" stop-color="#E3AC4F" />
+          </linearGradient>
+
+          <!-- Lush Layered Ivory Gardenia / Mogra Bloom Symbol -->
+          <g id="ivory-gardenia-bloom">
+            <path d="M 0 -42 C 16 -42 26 -24 14 -8 C 28 -16 44 -4 40 12 C 36 26 16 24 8 12 C 18 26 8 44 -8 40 C -22 36 -20 16 -8 8 C -22 18 -40 8 -36 -8 C -32 -22 -14 -20 -6 -8 C -16 -22 -12 -42 0 -42 Z"
+                  fill="#FBF6EC" stroke="#DFD2BC" stroke-width="0.8" />
+            <path d="M 0 -29 C 12 -28 18 -14 8 -4 C 20 -10 30 0 26 11 C 22 20 10 18 4 8 C 12 18 4 30 -7 26 C -16 22 -14 10 -4 4 C -15 12 -27 4 -24 -7 C -21 -16 -9 -14 -3 -4 C -10 -15 -8 -29 0 -29 Z"
+                  fill="#F3E8D4" stroke="#D5C4A7" stroke-width="0.7" />
+            <circle cx="0" cy="0" r="11" fill="#EAD9BC" />
+            <path d="M -6 -3 Q 0 -10 6 -3 Q 9 4 0 7 Q -9 4 -6 -3 Z" fill="#DFC79E" />
+            <circle cx="0" cy="0" r="3.2" fill="#C9A563" />
+          </g>
+
+          <!-- Olive Botanical Leaf & Golden Mimosa Sprig -->
+          <g id="botanical-foliage-spray">
+            <path d="M 0 0 C -14 -18 -12 -42 2 -54 C 12 -38 10 -16 0 0 Z" fill="#5D6B3C" />
+            <path d="M 0 0 C 18 -12 38 -6 46 10 C 30 16 12 10 0 0 Z" fill="#6D7C47" />
+            <path d="M 0 0 C -22 4 -38 20 -36 36 C -20 32 -8 18 0 0 Z" fill="#515E33" />
+            <path d="M 0 0 Q 18 -26 36 -44" fill="none" stroke="#D7A746" stroke-width="1.2" />
+            <circle cx="14" cy="-16" r="3.2" fill="#F2C75C" />
+            <circle cx="22" cy="-24" r="3.6" fill="#E5B143" />
+            <circle cx="29" cy="-34" r="3" fill="#F7D579" />
+            <circle cx="36" cy="-43" r="2.6" fill="#E5B143" />
+            <circle cx="19" cy="-12" r="2.5" fill="#F7D579" />
+            <circle cx="28" cy="-20" r="2.7" fill="#F2C75C" />
+          </g>
+        </defs>
+      </svg>
+
+      <!-- Deep Wine-Burgundy Scalloped Arch Canvas -->
+      <div class="relative mx-3.5 mt-3.5 pt-20 pb-16 px-5 text-center text-[#F7EEDB]">
+
+        <!-- Scalloped Wine-Burgundy Arch Shape + Gold Trim -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 452 840" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="wineArchGradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#560A20" />
+              <stop offset="45%" stop-color="#4B081B" />
+              <stop offset="100%" stop-color="#3A0514" />
+            </linearGradient>
+          </defs>
+
+          <!-- Main Scalloped Arch Body -->
+          <path d="M 226 12
+                   C 238 28, 256 38, 276 42
+                   C 284 58, 304 68, 326 68
+                   C 334 86, 354 98, 376 98
+                   C 380 118, 398 134, 418 138
+                   C 418 158, 428 176, 442 184
+                   L 442 828
+                   L 10 828
+                   L 10 184
+                   C 24 176, 34 158, 34 138
+                   C 54 134, 72 118, 76 98
+                   C 98 98, 118 86, 126 68
+                   C 148 68, 168 58, 176 42
+                   C 196 38, 214 28, 226 12 Z"
+                fill="url(#wineArchGradient)" />
+
+          <!-- Subtle Inner Champagne Gold Hairline Scallop Border -->
+          <path d="M 226 22
+                   C 237 36, 254 46, 272 50
+                   C 280 65, 299 74, 320 75
+                   C 328 92, 347 103, 368 104
+                   C 372 123, 389 138, 408 142
+                   C 408 161, 418 178, 432 186
+                   L 432 818
+                   L 20 818
+                   L 20 186
+                   C 34 178, 44 161, 44 142
+                   C 63 138, 80 123, 84 104
+                   C 105 103, 124 92, 132 75
+                   C 153 74, 172 65, 180 50
+                   C 198 46, 215 36, 226 22 Z"
+                fill="none"
+                stroke="#E4C580"
+                stroke-width="0.7"
+                stroke-opacity="0.45" />
+
+          <!-- Bottom Gold Lotus & Mandala Scallop Filigree Trim -->
+          <g transform="translate(0, 802)" stroke="#E4C580" stroke-width="1.25" fill="none">
+            <path d="M 16 26 Q 48 -4 80 26 Q 112 -4 144 26 Q 176 -4 208 26 Q 226 8 244 26 Q 276 -4 308 26 Q 340 -4 372 26 Q 404 -4 436 26" />
+            <circle cx="48" cy="18" r="4.5" />
+            <circle cx="112" cy="18" r="4.5" />
+            <circle cx="176" cy="18" r="4.5" />
+            <circle cx="226" cy="16" r="5" />
+            <circle cx="276" cy="18" r="4.5" />
+            <circle cx="340" cy="18" r="4.5" />
+            <circle cx="404" cy="18" r="4.5" />
+          </g>
+        </svg>
+
+        <!-- FOUR HANGING GLOWING GOLD LANTERNS ON SLENDER CHAINS -->
+        <div class="absolute top-0 left-[22px] w-[54px] h-[255px] pointer-events-none z-20 lantern-sway-a" aria-hidden="true">
+          <svg viewBox="0 0 60 270" class="w-full h-full overflow-visible">
+            <line x1="30" y1="0" x2="30" y2="172" stroke="#E4C580" stroke-width="1.1" stroke-dasharray="3 2" />
+            <circle cx="30" cy="208" r="34" fill="url(#lanternGlowHalo)" class="lantern-core-glow" />
+            <path d="M 22 174 Q 30 164 38 174 L 44 184 L 16 184 Z" fill="url(#lanternBrass)" />
+            <rect x="18" y="184" width="24" height="44" rx="4" fill="url(#lanternGlass)" stroke="#B88735" stroke-width="1.1" />
+            <line x1="25" y1="184" x2="25" y2="228" stroke="#9B6E24" stroke-width="0.85" />
+            <line x1="35" y1="184" x2="35" y2="228" stroke="#9B6E24" stroke-width="0.85" />
+            <path d="M 16 228 L 44 228 L 38 237 L 22 237 Z" fill="url(#lanternBrass)" />
+            <circle cx="30" cy="241" r="2.4" fill="#F5DC9B" />
+          </svg>
+        </div>
+
+        <div class="absolute top-0 left-[56px] w-[46px] h-[195px] pointer-events-none z-20 lantern-sway-b" aria-hidden="true">
+          <svg viewBox="0 0 60 210" class="w-full h-full overflow-visible">
+            <line x1="30" y1="0" x2="30" y2="112" stroke="#E4C580" stroke-width="1" stroke-dasharray="3 2" />
+            <circle cx="30" cy="146" r="30" fill="url(#lanternGlowHalo)" class="lantern-core-glow" />
+            <path d="M 23 114 Q 30 105 37 114 L 42 123 L 18 123 Z" fill="url(#lanternBrass)" />
+            <rect x="20" y="123" width="20" height="38" rx="3.5" fill="url(#lanternGlass)" stroke="#B88735" stroke-width="1" />
+            <line x1="26" y1="123" x2="26" y2="161" stroke="#9B6E24" stroke-width="0.8" />
+            <line x1="34" y1="123" x2="34" y2="161" stroke="#9B6E24" stroke-width="0.8" />
+            <path d="M 18 161 L 42 161 L 36 169 L 24 169 Z" fill="url(#lanternBrass)" />
+            <circle cx="30" cy="173" r="2.1" fill="#F5DC9B" />
+          </svg>
+        </div>
+
+        <div class="absolute top-0 right-[56px] w-[46px] h-[195px] pointer-events-none z-20 lantern-sway-a" aria-hidden="true">
+          <svg viewBox="0 0 60 210" class="w-full h-full overflow-visible">
+            <line x1="30" y1="0" x2="30" y2="112" stroke="#E4C580" stroke-width="1" stroke-dasharray="3 2" />
+            <circle cx="30" cy="146" r="30" fill="url(#lanternGlowHalo)" class="lantern-core-glow" />
+            <path d="M 23 114 Q 30 105 37 114 L 42 123 L 18 123 Z" fill="url(#lanternBrass)" />
+            <rect x="20" y="123" width="20" height="38" rx="3.5" fill="url(#lanternGlass)" stroke="#B88735" stroke-width="1" />
+            <line x1="26" y1="123" x2="26" y2="161" stroke="#9B6E24" stroke-width="0.8" />
+            <line x1="34" y1="123" x2="34" y2="161" stroke="#9B6E24" stroke-width="0.8" />
+            <path d="M 18 161 L 42 161 L 36 169 L 24 169 Z" fill="url(#lanternBrass)" />
+            <circle cx="30" cy="173" r="2.1" fill="#F5DC9B" />
+          </svg>
+        </div>
+
+        <div class="absolute top-0 right-[22px] w-[54px] h-[255px] pointer-events-none z-20 lantern-sway-b" aria-hidden="true">
+          <svg viewBox="0 0 60 270" class="w-full h-full overflow-visible">
+            <line x1="30" y1="0" x2="30" y2="172" stroke="#E4C580" stroke-width="1.1" stroke-dasharray="3 2" />
+            <circle cx="30" cy="208" r="34" fill="url(#lanternGlowHalo)" class="lantern-core-glow" />
+            <path d="M 22 174 Q 30 164 38 174 L 44 184 L 16 184 Z" fill="url(#lanternBrass)" />
+            <rect x="18" y="184" width="24" height="44" rx="4" fill="url(#lanternGlass)" stroke="#B88735" stroke-width="1.1" />
+            <line x1="25" y1="184" x2="25" y2="228" stroke="#9B6E24" stroke-width="0.85" />
+            <line x1="35" y1="184" x2="35" y2="228" stroke="#9B6E24" stroke-width="0.85" />
+            <path d="M 16 228 L 44 228 L 38 237 L 22 237 Z" fill="url(#lanternBrass)" />
+            <circle cx="30" cy="241" r="2.4" fill="#F5DC9B" />
+          </svg>
+        </div>
+
+        <!-- LUSH IVORY GARDENIA / MOGRA BOTANICAL CLUSTERS FRAMING THE CORNERS -->
+        <svg class="absolute -top-3 -left-4 w-32 h-36 pointer-events-none z-20" viewBox="0 0 140 150" aria-hidden="true">
+          <use href="#botanical-foliage-spray" transform="translate(36, 56) rotate(135) scale(1.05)" />
+          <use href="#ivory-gardenia-bloom" transform="translate(26, 26) scale(0.88)" />
+          <use href="#ivory-gardenia-bloom" transform="translate(14, 68) scale(0.72)" />
+        </svg>
+
+        <svg class="absolute -top-3 -right-4 w-32 h-36 pointer-events-none z-20" viewBox="0 0 140 150" aria-hidden="true">
+          <use href="#botanical-foliage-spray" transform="translate(104, 56) scale(-1, 1) rotate(135) scale(1.05)" />
+          <use href="#ivory-gardenia-bloom" transform="translate(114, 26) scale(0.88)" />
+          <use href="#ivory-gardenia-bloom" transform="translate(126, 68) scale(0.72)" />
+        </svg>
+
+        <svg class="absolute -bottom-3 -left-4 w-36 h-44 pointer-events-none z-20" viewBox="0 0 150 180" aria-hidden="true">
+          <use href="#botanical-foliage-spray" transform="translate(34, 125) rotate(25) scale(1.1)" />
+          <use href="#ivory-gardenia-bloom" transform="translate(24, 146) scale(0.95)" />
+          <use href="#ivory-gardenia-bloom" transform="translate(14, 102) scale(0.76)" />
+          <use href="#ivory-gardenia-bloom" transform="translate(64, 162) scale(0.68)" />
+        </svg>
+
+        <svg class="absolute -bottom-3 -right-4 w-36 h-44 pointer-events-none z-20" viewBox="0 0 150 180" aria-hidden="true">
+          <use href="#botanical-foliage-spray" transform="translate(116, 125) scale(-1, 1) rotate(25) scale(1.1)" />
+          <use href="#ivory-gardenia-bloom" transform="translate(126, 146) scale(0.95)" />
+          <use href="#ivory-gardenia-bloom" transform="translate(136, 102) scale(0.76)" />
+          <use href="#ivory-gardenia-bloom" transform="translate(86, 162) scale(0.68)" />
+        </svg>
+
+        <!-- ===============================================================
+             HERO TYPOGRAPHY & FAMILY DETAILS INSIDE WINE-BURGUNDY ARCH
+        ================================================================ -->
+        <div class="relative z-10 max-w-[355px] mx-auto pt-4">
+
+          <!-- Sacred Devanagari Invocation -->
+          <p class="font-devanagari text-[15px] tracking-[0.18em] text-[#E4C580] mb-3">
+            || श्री गणेशाय नमः ||
+          </p>
+
+          <!-- Host Header -->
+          <p class="font-cinzel text-[12px] font-semibold uppercase tracking-[0.32em] text-[#E4C580]">
+            BAHETI FAMILY
+          </p>
+          <p class="font-editorial italic text-[17.5px] text-[#DFC89A] mt-1 mb-6">
+            cordially invites you to join the occasion of<br />the joyous wedding celebrations of
+          </p>
+
+          <!-- BRIDE -->
+          <div>
+            <h1 class="font-calligraphy text-[4.1rem] leading-[0.98] text-[#F7EEDB] drop-shadow-[0_2px_10px_rgba(0,0,0,0.3)]">
+              Ekta
+            </h1>
+            <p class="font-editorial text-[14.5px] leading-snug text-[#DFC89A] mt-2 px-2">
+              Granddaughter of Late Smt. Kamladevi &amp; Late Shri Ramgopalji Baheti
+            </p>
+            <p class="font-editorial font-medium text-[15.5px] leading-snug text-[#F7EEDB] mt-0.5 px-2">
+              Daughter of Smt. Urmila &amp; Shri Ashokji Baheti
+            </p>
+          </div>
+
+          <!-- Center Ampersand -->
+          <div class="my-3.5">
+            <span class="font-calligraphy text-[2.45rem] leading-none text-[#E4C580]">&amp;</span>
+          </div>
+
+          <!-- GROOM -->
+          <div>
+            <h2 class="font-calligraphy text-[4.1rem] leading-[0.98] text-[#F7EEDB] drop-shadow-[0_2px_10px_rgba(0,0,0,0.3)]">
+              Yash
+            </h2>
+            <p class="font-editorial text-[14.5px] leading-snug text-[#DFC89A] mt-2 px-2">
+              Grandson of Smt. Shakuntala &amp; Late Shri Chandrakantji Laxminarayanji Soni
+            </p>
+            <p class="font-editorial font-medium text-[15.5px] leading-snug text-[#F7EEDB] mt-0.5 px-2">
+              Son of Smt. Seemaji &amp; Shri Sandeepji Soni
+            </p>
+          </div>
+
+          <!-- Fine-Line Gold Triple-Diamond Divider -->
+          <div class="my-7 flex items-center justify-center gap-2.5" aria-hidden="true">
+            <span class="h-[0.75px] flex-1 max-w-[96px] bg-[#E4C580]/65"></span>
+            <svg class="w-8 h-3.5 text-[#E4C580]" viewBox="0 0 36 16" fill="none" stroke="currentColor" stroke-width="0.9">
+              <polygon points="10,8 14,4 18,8 14,12" />
+              <polygon points="14,8 18,3 22,8 18,13" />
+              <polygon points="18,8 22,4 26,8 22,12" />
+            </svg>
+            <span class="h-[0.75px] flex-1 max-w-[96px] bg-[#E4C580]/65"></span>
+          </div>
+
+          <!-- Modern Symmetrical 3-Column Date Lockup -->
+          <div class="max-w-[310px] mx-auto">
+            <p class="font-cinzel text-[12px] font-medium uppercase tracking-[0.28em] text-[#E4C580] mb-1.5">
+              JANUARY
+            </p>
+
+            <div class="grid grid-cols-3 items-center gap-2">
+              <div class="py-1.5 border-t border-b border-[#E4C580]/60">
+                <span class="font-cinzel text-[10px] tracking-[0.2em] text-[#F7EEDB] uppercase">
+                  SATURDAY
+                </span>
+              </div>
+
+              <div class="py-0.5">
+                <span class="font-editorial font-medium text-[2.95rem] leading-none text-[#F7EEDB]">
+                  23
+                </span>
+              </div>
+
+              <div class="py-1.5 border-t border-b border-[#E4C580]/60">
+                <span class="font-cinzel text-[10px] tracking-[0.2em] text-[#F7EEDB] uppercase">
+                  SHIRDI
+                </span>
+              </div>
+            </div>
+
+            <p class="font-editorial text-[17px] tracking-[0.26em] text-[#E4C580] mt-2">
+              2027
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 2: LIVE COUNTDOWN TO FOREVER & GOOGLE CALENDAR
+    ==================================================================== -->
+    <section class="py-12 px-5 cream-mandala-surface text-center reveal-section" aria-label="Wedding Countdown">
+      <div class="max-w-[400px] mx-auto bg-[#4B081B] text-[#F7EEDB] rounded-3xl px-5 py-9 border border-[#E4C580]/45 shadow-[0_18px_44px_rgba(75,8,27,0.2)]">
+
+        <p class="font-cinzel text-[11px] font-medium uppercase tracking-[0.3em] text-[#E4C580]">
+          COUNTDOWN TO FOREVER
+        </p>
+        <p class="font-editorial italic text-[16.5px] text-[#DFC89A] mt-1 mb-7">
+          23.01.2027 &bull; Saturday &bull; 3:15 Midnight
+        </p>
+
+        <!-- 4 Modern Glassmorphic Wine & Gold Countdown Tiles -->
+        <div class="grid grid-cols-4 gap-2.5 mb-8">
+          <div class="bg-[#360513]/85 border border-[#E4C580]/40 rounded-2xl py-3.5 px-1">
+            <span id="cd-days" class="block font-editorial font-semibold text-[2rem] leading-none text-[#F7EEDB]">00</span>
+            <span class="block font-sans-modern text-[8.5px] uppercase tracking-[0.2em] text-[#E4C580] mt-2">DAYS</span>
+          </div>
+          <div class="bg-[#360513]/85 border border-[#E4C580]/40 rounded-2xl py-3.5 px-1">
+            <span id="cd-hours" class="block font-editorial font-semibold text-[2rem] leading-none text-[#F7EEDB]">00</span>
+            <span class="block font-sans-modern text-[8.5px] uppercase tracking-[0.2em] text-[#E4C580] mt-2">HOURS</span>
+          </div>
+          <div class="bg-[#360513]/85 border border-[#E4C580]/40 rounded-2xl py-3.5 px-1">
+            <span id="cd-mins" class="block font-editorial font-semibold text-[2rem] leading-none text-[#F7EEDB]">00</span>
+            <span class="block font-sans-modern text-[8.5px] uppercase tracking-[0.2em] text-[#E4C580] mt-2">MINS</span>
+          </div>
+          <div class="bg-[#360513]/85 border border-[#E4C580]/40 rounded-2xl py-3.5 px-1">
+            <span id="cd-secs" class="block font-editorial font-semibold text-[2rem] leading-none text-[#F7EEDB]">00</span>
+            <span class="block font-sans-modern text-[8.5px] uppercase tracking-[0.2em] text-[#E4C580] mt-2">SECS</span>
+          </div>
+        </div>
+
+        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Ekta+%26+Yash+Wedding+Celebrations&dates=20270122T033000Z/20270124T030000Z&details=Wedding+Celebrations+of+Ekta+%26+Yash+at+St+Laurn+Resort,+Shirdi&location=St+Laurn+Resort,+S.+No.+5,+19,+Rui+Shiv+Rd,+Shirdi,+Maharashtra+423109"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="inline-flex items-center justify-center gap-2 font-sans-modern text-[10px] font-medium uppercase tracking-[0.24em] text-[#4B081B] bg-gradient-to-r from-[#F2DBA3] via-[#E4C580] to-[#D4AE5E] hover:brightness-105 px-7 py-3.5 rounded-full shadow-[0_8px_22px_rgba(0,0,0,0.28)] transition-all">
+          <span>ADD TO GOOGLE CALENDAR</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 3: COUPLE PORTRAIT SQUARE FRAME (WITH SCRATCH-TO-REVEAL)
+    ==================================================================== -->
+    <section class="py-12 px-5 cream-mandala-surface text-center reveal-section" aria-label="Couple Portrait">
+      <div class="max-w-[360px] mx-auto">
+        <p class="font-cinzel text-[11.5px] font-semibold uppercase tracking-[0.3em] text-[#4B081B] mb-2">
+          THE COUPLE
+        </p>
+        <p class="font-editorial italic text-[17px] text-[#6B3B48] mb-7">
+          Two hearts, one lifelong journey
+        </p>
+
+        <div class="portrait-square-outer">
+          <div class="portrait-square-inner" id="scratch-stage">
+            <!-- Real Couple Photograph Resized Proportionally to Fit Full Frame -->
+            <img id="couple-portrait-img"
+                 src="Screenshot 2026-12-08 at 7.21.03%E2%80%AFPM_2.png"
+                 alt="Ekta and Yash"
+                 class="relative z-10 w-full h-full object-cover object-top block" />
+
+            <!-- Interactive Scratch-to-Reveal Canvas ("SCRATCH HERE") -->
+            <canvas id="scratch-canvas" aria-label="Scratch here with the coin to reveal couple photo"></canvas>
+
+            <!-- Realistic Royal Brass & Gold Scratch Coin -->
+            <div id="scratch-coin" class="scratch-coin is-idle" style="left: 76%; top: 74%;" aria-hidden="true">
+              <svg viewBox="0 0 64 64" class="w-full h-full">
+                <defs>
+                  <radialGradient id="coinMetalGrad" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#FFF4CC" />
+                    <stop offset="30%" stop-color="#E8C266" />
+                    <stop offset="72%" stop-color="#B9892E" />
+                    <stop offset="100%" stop-color="#7D5614" />
+                  </radialGradient>
+                  <linearGradient id="coinRimGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#FFF7D6" />
+                    <stop offset="50%" stop-color="#9B6E1E" />
+                    <stop offset="100%" stop-color="#F2D27E" />
+                  </linearGradient>
+                </defs>
+                <!-- Coin Outer Edge & Milled Ridges -->
+                <circle cx="32" cy="32" r="30" fill="url(#coinMetalGrad)" stroke="url(#coinRimGrad)" stroke-width="2.2" />
+                <circle cx="32" cy="32" r="25.5" fill="none" stroke="#6E4A10" stroke-width="0.9" stroke-dasharray="2 1.8" />
+                <circle cx="32" cy="32" r="22.5" fill="none" stroke="#FFF2C2" stroke-width="0.6" stroke-opacity="0.7" />
+                <!-- Engraved Royal Monogram & Year on Coin -->
+                <text x="32" y="34" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="13.5" letter-spacing="1" fill="#4B081B">E&amp;Y</text>
+                <text x="32" y="44.5" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="600" font-size="5.5" letter-spacing="1.4" fill="#5E3C0B">2027</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clean Action Controls Below Frame -->
+        <div class="mt-4 flex items-center justify-center gap-3">
+          <button id="reset-scratch-btn"
+                  type="button"
+                  class="bg-[#FFFDF8] hover:bg-[#F5EBD7] text-[#4B081B] border border-[#C69C4B]/70 px-3.5 py-1.5 rounded-full text-[9px] font-sans-modern font-medium uppercase tracking-[0.18em] shadow-sm transition-all">
+            Reset Scratch
+          </button>
+
+          <label for="swap-photo-input"
+                 class="cursor-pointer bg-[#4B081B] hover:bg-[#5E0C23] text-[#F7EEDB] border border-[#E4C580]/70 px-3.5 py-1.5 rounded-full text-[9px] font-sans-modern font-medium uppercase tracking-[0.18em] shadow-sm transition-all">
+            Load / Swap Photo
+          </label>
+          <input id="swap-photo-input" type="file" accept="image/*" class="hidden" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 4: MODERN EDITORIAL EVENT ITINERARY (ALL 9 EVENTS)
+    ==================================================================== -->
+    <section class="py-14 px-5 cream-mandala-surface text-center reveal-section" aria-label="Wedding Events Itinerary">
+      <div class="max-w-[400px] mx-auto">
+
+        <p class="font-cinzel text-[13px] font-semibold uppercase tracking-[0.3em] text-[#4B081B]">
+          WEDDING ITINERARY
+        </p>
+
+        <!-- Check-in Pill Badge -->
+        <div class="mt-4 mb-10 inline-block bg-[#4B081B] text-[#F7EEDB] border border-[#E4C580]/55 rounded-full px-5 py-2.5 shadow-sm">
+          <p class="font-editorial text-[14.5px] tracking-[0.03em]">
+            <span class="text-[#E4C580] font-semibold">Check-in:</span> 22.01.2027 . Friday . 9:00 AM &bull; St Laurn Resort, Shirdi
+          </p>
+        </div>
+
+        <!-- Vertical Gold Axis & Modern Editorial Event Cards -->
+        <div id="modern-itinerary-list" class="itinerary-track space-y-5">
+          <!-- Populated dynamically with all 9 events -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 5: THE VENUE & CLOSING CREST (NO RSVP SECTION)
+    ==================================================================== -->
+    <section class="pt-10 pb-20 px-5 cream-mandala-surface text-center reveal-section" aria-label="The Venue">
+      <div class="max-w-[420px] mx-auto">
+
+        <p class="font-cinzel text-[12px] font-semibold uppercase tracking-[0.3em] text-[#4B081B] mb-5">
+          THE VENUE
+        </p>
+
+        <!-- Resized Attached Venue Artwork of St Laurn Meditation & Spa -->
+        <div class="max-w-[315px] mx-auto mb-6 rounded-[22px] overflow-hidden border-[1.5px] border-[#D6B87A] bg-[#FFFDF8] p-2 shadow-[0_14px_34px_rgba(75,8,27,0.09)]">
+          <img id="venue-illustration-img"
+               src="Gemini_Generated_Image_hb5odqhb5odqhb5o(1).jpeg"
+               alt="St Laurn Meditation and Spa, Shirdi"
+               class="w-full aspect-[4/3] object-cover object-center block rounded-[14px]" />
+        </div>
+
+        <h3 class="font-editorial font-semibold text-[2rem] leading-tight text-[#4B081B]">
+          St Laurn Resort, Shirdi
+        </h3>
+
+        <p class="font-editorial text-[16.5px] text-[#5C2B38] leading-relaxed mt-1.5 mb-8 max-w-[310px] mx-auto">
+          S. No. 5, 19, Rui Shiv Rd, Shirdi, Maharashtra 423109
+        </p>
+
+        <!-- Wine-Burgundy & Gold Pill Button for Google Maps -->
+        <a href="https://maps.app.goo.gl/kuxQk5yJf3md8gjy9"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="inline-flex items-center justify-center gap-2.5 font-sans-modern text-[10.5px] font-medium uppercase tracking-[0.26em] text-[#F7EEDB] bg-[#4B081B] hover:bg-[#5E0C23] border border-[#E4C580]/75 px-9 py-4 rounded-full shadow-[0_12px_28px_rgba(75,8,27,0.24)] transition-all">
+          <span>GET DIRECTIONS</span>
+        </a>
+
+        <!-- Closing Wine & Gold Monogram Footer -->
+        <div class="mt-20 pt-10 border-t border-[#C69C4B]/35 flex flex-col items-center">
+          <div class="w-14 h-14 rounded-full bg-[#4B081B] border border-[#E4C580] flex items-center justify-center shadow-md mb-3">
+            <span class="font-cinzel text-[16px] font-medium tracking-[0.12em] text-[#E4C580]">
+              E&amp;Y
+            </span>
+          </div>
+          <p class="font-editorial italic text-[17.5px] text-[#4B081B]">
+            With love &amp; warm regards, Baheti Family
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       REFINED FLOATING AMBIENT WEDDING MUSIC TOGGLE (BOTTOM-RIGHT)
+  ====================================================================== -->
+  <button id="ambient-music-toggle"
+          type="button"
+          aria-label="Toggle ambient wedding music"
+          class="fixed bottom-4 right-4 z-50 flex items-center gap-2.5 bg-[#4B081B]/95 hover:bg-[#5E0C23] text-[#F7EEDB] border border-[#E4C580]/75 px-3.5 py-2.5 rounded-full shadow-[0_10px_26px_rgba(0,0,0,0.35)] backdrop-blur-sm transition-all">
+    <span class="music-bars" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+    <span id="music-label" class="font-sans-modern text-[9px] font-medium uppercase tracking-[0.2em] text-[#E4C580]">
+      Music Off
+    </span>
+  </button>
+
+  <!-- =====================================================================
+       INTERACTIVE LOGIC: PETAL SHOWER, COUNTDOWN, SCRATCH PHOTO, VENUE & AUDIO
+  ====================================================================== -->
+  <script>
+    (function () {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* -------------------------------------------------------------------
+         0. INTERACTIVE CLICK / TAP PETAL SHOWER
+      -------------------------------------------------------------------- */
+      const petalPalette = [
+        { fill: '#6E0D28', stroke: '#4B081B' },
+        { fill: '#961B3E', stroke: '#6E0D28' },
+        { fill: '#F7E7CE', stroke: '#DFC598' },
+        { fill: '#E4C580', stroke: '#C69C4B' }
+      ];
+
+      function spawnPetalShower(originX, originY, count = 11) {
+        if (prefersReducedMotion) return;
+
+        for (let i = 0; i < count; i++) {
+          const palette = petalPalette[i % petalPalette.length];
+          const size = 10 + Math.random() * 7;
+          const petal = document.createElement('div');
+          petal.className = 'petal-particle';
+          petal.style.width = size + 'px';
+          petal.style.height = size + 'px';
+          petal.innerHTML = `
+            <svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none">
+              <path d="M12 2 C18 6, 21 13, 12 22 C3 13, 6 6, 12 2 Z"
+                    fill="${palette.fill}" stroke="${palette.stroke}" stroke-width="0.8" fill-opacity="0.92"/>
+            </svg>`;
+          document.body.appendChild(petal);
+
+          const startX = originX + (Math.random() - 0.5) * 32;
+          const startY = originY + (Math.random() - 0.5) * 18;
+          const driftX = (Math.random() - 0.5) * 165;
+          const fallY = 120 + Math.random() * 200;
+          const rot = (Math.random() - 0.5) * 360;
+
+          const anim = petal.animate([
+            { transform: `translate3d(${startX}px, ${startY}px, 0) rotate(0deg) scale(0.75)`, opacity: 0.96 },
+            { transform: `translate3d(${startX + driftX * 0.45}px, ${startY + fallY * 0.45}px, 0) rotate(${rot * 0.5}deg) scale(1)`, opacity: 0.9, offset: 0.55 },
+            { transform: `translate3d(${startX + driftX}px, ${startY + fallY}px, 0) rotate(${rot}deg) scale(0.8)`, opacity: 0 }
+          ], {
+            duration: 1250 + Math.random() * 700,
+            easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)',
+            fill: 'forwards'
+          });
+
+          anim.onfinish = () => petal.remove();
+        }
+      }
+
+      document.addEventListener('click', (e) => {
+        if (e.target && e.target.closest('#scratch-canvas')) return;
+        spawnPetalShower(e.clientX, e.clientY, 10);
+      });
+
+      /* -------------------------------------------------------------------
+         1. LIVE COUNTDOWN TO FOREVER (24.01.2027 AT 03:15 AM IST / +05:30)
+      -------------------------------------------------------------------- */
+      const targetTime = new Date('2027-01-24T03:15:00+05:30').getTime();
+      const elDays = document.getElementById('cd-days');
+      const elHours = document.getElementById('cd-hours');
+      const elMins = document.getElementById('cd-mins');
+      const elSecs = document.getElementById('cd-secs');
+
+      function tickCountdown() {
+        if (!elDays || !elHours || !elMins || !elSecs) return;
+        const diff = Math.max(0, targetTime - Date.now());
+        elDays.textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+        elHours.textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+        elMins.textContent = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
+        elSecs.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+      }
+      tickCountdown();
+      setInterval(tickCountdown, 1000);
+
+      /* -------------------------------------------------------------------
+         2. COUPLE PORTRAIT FRAME (REAL PHOTO + PROPORTIONAL FIT + SCRATCH)
+      -------------------------------------------------------------------- */
+      const portraitEl = document.getElementById('couple-portrait-img');
+      const swapInput = document.getElementById('swap-photo-input');
+      const PORTRAIT_STORAGE_KEY = 'ekta_yash_modern_wine_portrait_v2';
+      const fallbackPlaceholder = 'https://placehold.co/582x672/4B081B/E4C580?text=Ekta+%26+Yash';
+
+      if (portraitEl) {
+        let cachedPhoto = null;
+        try {
+          cachedPhoto = localStorage.getItem(PORTRAIT_STORAGE_KEY);
+        } catch (e) {}
+
+        const candidateSources = [
+          cachedPhoto,
+          'Screenshot 2026-12-08 at 7.21.03\u202FPM_2.png',
+          'Screenshot 2026-12-08 at 7.21.03 PM_2.png',
+          'Screenshot 2026-12-08 at 7.21.03\u202FPM.png',
+          'Screenshot 2026-12-08 at 7.21.03 PM.png',
+          'couple-photo.jpg',
+          'couple-photo.png',
+          fallbackPlaceholder
+        ].filter(Boolean);
+
+        let srcIndex = 0;
+
+        portraitEl.onerror = () => {
+          srcIndex++;
+          if (srcIndex < candidateSources.length) {
+            portraitEl.src = candidateSources[srcIndex];
+          } else {
+            portraitEl.onerror = null;
+          }
+        };
+
+        portraitEl.src = candidateSources[0];
+      }
+
+      if (swapInput && portraitEl) {
+        swapInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const result = ev.target.result;
+            portraitEl.onerror = null;
+            portraitEl.src = result;
+            try {
+              localStorage.setItem(PORTRAIT_STORAGE_KEY, result);
+            } catch (err) {}
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // Plain Gold Foil Scratch-to-Reveal Canvas + Interactive Coin
+      const scratchCanvas = document.getElementById('scratch-canvas');
+      const scratchCoin = document.getElementById('scratch-coin');
+      const resetScratchBtn = document.getElementById('reset-scratch-btn');
+      let isScratching = false;
+      let isCleared = false;
+      let strokeCounter = 0;
+      let lastPointerX = null;
+      let lastPointerY = null;
+
+      function spawnGoldShavings(pageX, pageY) {
+        if (prefersReducedMotion) return;
+        const flakeColors = ['#F5DC9B', '#D4A84F', '#B6842C', '#FFF3CC'];
+        for (let i = 0; i < 3; i++) {
+          const flake = document.createElement('div');
+          const w = 3 + Math.random() * 3.5;
+          const h = 2 + Math.random() * 2.5;
+          flake.className = 'petal-particle';
+          flake.style.width = w + 'px';
+          flake.style.height = h + 'px';
+          flake.style.borderRadius = '1px';
+          flake.style.backgroundColor = flakeColors[Math.floor(Math.random() * flakeColors.length)];
+          document.body.appendChild(flake);
+
+          const sx = pageX + (Math.random() - 0.5) * 18;
+          const sy = pageY + 10 + (Math.random() - 0.5) * 8;
+          const dx = (Math.random() - 0.5) * 44;
+          const dy = 38 + Math.random() * 54;
+          const rot = (Math.random() - 0.5) * 320;
+
+          const anim = flake.animate([
+            { transform: `translate3d(${sx}px, ${sy}px, 0) rotate(0deg)`, opacity: 0.95 },
+            { transform: `translate3d(${sx + dx}px, ${sy + dy}px, 0) rotate(${rot}deg)`, opacity: 0 }
+          ], {
+            duration: 520 + Math.random() * 320,
+            easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+            fill: 'forwards'
+          });
+          anim.onfinish = () => flake.remove();
+        }
+      }
+
+      function moveCoinTo(localX, localY, pressing, vx) {
+        if (!scratchCoin || isCleared) return;
+        scratchCoin.classList.remove('is-idle', 'is-hidden');
+        scratchCoin.style.left = localX + 'px';
+        scratchCoin.style.top = localY + 'px';
+        const tilt = Math.max(-24, Math.min(24, -10 + vx * 0.9));
+        const scale = pressing ? 0.94 : 1.02;
+        scratchCoin.style.transform = `translate(-50%, -50%) rotate(${tilt}deg) scale(${scale})`;
+      }
+
+      function resetCoinRest() {
+        if (!scratchCoin || isCleared) return;
+        scratchCoin.style.left = '76%';
+        scratchCoin.style.top = '74%';
+        scratchCoin.style.transform = '';
+        scratchCoin.classList.remove('is-hidden');
+        scratchCoin.classList.add('is-idle');
+      }
+
+      function initScratchCanvas() {
+        if (!scratchCanvas) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = scratchCanvas.getBoundingClientRect();
+        const w = rect.width || 260;
+        const h = rect.height || 260;
+
+        scratchCanvas.width = w * dpr;
+        scratchCanvas.height = h * dpr;
+        scratchCanvas.classList.remove('is-cleared');
+        isCleared = false;
+        strokeCounter = 0;
+        lastPointerX = null;
+        lastPointerY = null;
+        resetCoinRest();
+
+        const ctx = scratchCanvas.getContext('2d');
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.globalCompositeOperation = 'source-over';
+
+        // Clean, plain brushed champagne-gold scratch surface (no circles or boxes)
+        const foilGrad = ctx.createLinearGradient(0, 0, w, h);
+        foilGrad.addColorStop(0, '#F4DFAA');
+        foilGrad.addColorStop(0.38, '#DFBA69');
+        foilGrad.addColorStop(0.72, '#ECCB7E');
+        foilGrad.addColorStop(1, '#C5963E');
+        ctx.fillStyle = foilGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Subtle brushed metallic grain
+        ctx.fillStyle = 'rgba(255, 250, 232, 0.14)';
+        for (let y = 0; y < h; y += 3) {
+          ctx.fillRect(0, y, w, 1);
+        }
+
+        // Plain text directly on the gold foil (no burgundy background box)
+        const cx = w / 2;
+        const cy = h / 2;
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        // Embossed highlight + deep wine-burgundy typography
+        ctx.font = '600 16px Cinzel, serif';
+        ctx.fillStyle = 'rgba(255, 249, 230, 0.72)';
+        ctx.fillText('SCRATCH HERE', cx, cy - 6);
+        ctx.fillStyle = '#4B081B';
+        ctx.fillText('SCRATCH HERE', cx, cy - 7);
+
+        ctx.font = 'italic 500 14.5px "Cormorant Garamond", serif';
+        ctx.fillStyle = '#5C2233';
+        ctx.fillText('Rub with the coin to reveal', cx, cy + 16);
+
+        ctx.restore();
+      }
+
+      function scratchSegment(fromX, fromY, toX, toY, clientX, clientY) {
+        if (!scratchCanvas || isCleared) return;
+        const rect = scratchCanvas.getBoundingClientRect();
+        const dpr = scratchCanvas.width / rect.width;
+        const r = 23 * dpr;
+
+        const ctx = scratchCanvas.getContext('2d');
+        ctx.save();
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = r * 2;
+        ctx.beginPath();
+        ctx.moveTo(fromX * dpr, fromY * dpr);
+        ctx.lineTo(toX * dpr, toY * dpr);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(toX * dpr, toY * dpr, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        strokeCounter++;
+        if (strokeCounter % 2 === 0) {
+          spawnGoldShavings(clientX, clientY);
+        }
+
+        if (strokeCounter % 12 === 0) {
+          const imgData = ctx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+          let transparentPixels = 0;
+          const totalSamples = Math.floor(imgData.length / 64);
+          for (let i = 3; i < imgData.length; i += 64) {
+            if (imgData[i] < 128) transparentPixels++;
+          }
+          if (transparentPixels / totalSamples > 0.44) {
+            isCleared = true;
+            scratchCanvas.classList.add('is-cleared');
+            if (scratchCoin) scratchCoin.classList.add('is-hidden');
+            spawnPetalShower(clientX, clientY, 18);
+          }
+        }
+      }
+
+      if (scratchCanvas) {
+        initScratchCanvas();
+
+        scratchCanvas.addEventListener('pointerenter', (e) => {
+          if (isCleared || e.pointerType !== 'mouse') return;
+          const rect = scratchCanvas.getBoundingClientRect();
+          moveCoinTo(e.clientX - rect.left, e.clientY - rect.top, false, 0);
+        });
+
+        scratchCanvas.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          if (isCleared) return;
+          isScratching = true;
+          scratchCanvas.setPointerCapture(e.pointerId);
+          const rect = scratchCanvas.getBoundingClientRect();
+          const touchLift = e.pointerType === 'touch' ? 12 : 0;
+          const lx = e.clientX - rect.left;
+          const ly = e.clientY - rect.top - touchLift;
+          lastPointerX = lx;
+          lastPointerY = ly;
+          moveCoinTo(lx, ly, true, 0);
+          scratchSegment(lx, ly, lx, ly, e.clientX, e.clientY - touchLift);
+        });
+
+        scratchCanvas.addEventListener('pointermove', (e) => {
+          if (isCleared) return;
+          const rect = scratchCanvas.getBoundingClientRect();
+          const touchLift = e.pointerType === 'touch' ? 12 : 0;
+          const lx = e.clientX - rect.left;
+          const ly = e.clientY - rect.top - touchLift;
+          const vx = lastPointerX !== null ? lx - lastPointerX : 0;
+
+          moveCoinTo(lx, ly, isScratching, vx);
+
+          if (isScratching) {
+            const sx = lastPointerX !== null ? lastPointerX : lx;
+            const sy = lastPointerY !== null ? lastPointerY : ly;
+            scratchSegment(sx, sy, lx, ly, e.clientX, e.clientY - touchLift);
+          }
+          lastPointerX = lx;
+          lastPointerY = ly;
+        });
+
+        scratchCanvas.addEventListener('pointerup', (e) => {
+          isScratching = false;
+          lastPointerX = null;
+          lastPointerY = null;
+          try { scratchCanvas.releasePointerCapture(e.pointerId); } catch (err) {}
+          if (e.pointerType === 'touch') resetCoinRest();
+        });
+
+        scratchCanvas.addEventListener('pointerleave', (e) => {
+          if (!isScratching && e.pointerType === 'mouse') {
+            resetCoinRest();
+          }
+        });
+
+        scratchCanvas.addEventListener('pointercancel', () => {
+          isScratching = false;
+          lastPointerX = null;
+          lastPointerY = null;
+          resetCoinRest();
+        });
+
+        window.addEventListener('resize', () => {
+          if (!isCleared && strokeCounter === 0) {
+            initScratchCanvas();
+          }
+        });
+      }
+
+      if (resetScratchBtn) {
+        resetScratchBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          initScratchCanvas();
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         3. MODERN EDITORIAL EVENT ITINERARY (ALL 9 EVENTS)
+      -------------------------------------------------------------------- */
+      const eventsList = [
+        { name: "Ghritpaan", datetime: "22.01.2027 . Friday . 7:31 AM" },
+        { name: "Vinayak", datetime: "22.01.2027 . Friday . 9:15 AM" },
+        { name: "Carnival", datetime: "22.01.2027 . Friday . 12:31 PM", dressCode: "Shades of pastel." },
+        { name: "Sangeet", datetime: "22.01.2027 . Friday . 7:31 PM" },
+        { name: "Mayra", datetime: "23.01.2027 . Saturday . 9:31 AM" },
+        { name: "Baraat Swagat", datetime: "23.01.2027 . Saturday . 6:31 PM" },
+        { name: "Reception & Varmala", datetime: "23.01.2027 . Saturday . 7:31 PM" },
+        { name: "Phere", datetime: "23.01.2027 . Saturday . 3:15 Midnight" },
+        { name: "Guest Checkout", datetime: "24.01.2027 . Sunday . 8:30 AM" }
+      ];
+
+      function renderModernItinerary() {
+        const container = document.getElementById('modern-itinerary-list');
+        if (!container) return;
+
+        container.innerHTML = eventsList.map((ev) => `
+          <article class="event-card-modern px-5 py-5 max-w-[345px] mx-auto">
+            <!-- Wine & Gold Lotus Medallion Pin -->
+            <div class="w-8 h-8 mx-auto -mt-8 mb-2.5 rounded-full bg-[#4B081B] border border-[#E4C580] flex items-center justify-center shadow-sm" aria-hidden="true">
+              <svg class="w-4 h-4 text-[#E4C580]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                <path d="M12 4 C13.8 8 13.8 10.5 12 12.5 C10.2 10.5 10.2 8 12 4 Z" />
+                <path d="M6.5 9.5 C10 10.5 11.2 11.5 12 12.5 C9.2 13.2 7 12 6.5 9.5 Z" />
+                <path d="M17.5 9.5 C14 10.5 12.8 11.5 12 12.5 C14.8 13.2 17 12 17.5 9.5 Z" />
+                <circle cx="12" cy="16.5" r="1.4" fill="currentColor" />
+              </svg>
+            </div>
+
+            <h3 class="font-editorial font-semibold text-[24px] leading-snug text-[#4B081B]">
+              ${ev.name}
+            </h3>
+            <p class="font-sans-modern text-[10.5px] font-medium uppercase tracking-[0.16em] text-[#7B4B2A] mt-1">
+              ${ev.datetime}
+            </p>
+            ${ev.dressCode ? `
+              <p class="font-editorial italic text-[15px] text-[#4B081B]/90 mt-2 pt-1.5 border-t border-[#C69C4B]/30">
+                Dress Code: ${ev.dressCode}
+              </p>
+            ` : ''}
+          </article>
+        `).join('');
+      }
+      renderModernItinerary();
+
+      /* -------------------------------------------------------------------
+         4. SOFT AMBIENT WEDDING INSTRUMENTAL AUDIO (WEB AUDIO API)
+      -------------------------------------------------------------------- */
+      let audioCtx = null;
+      let isPlaying = false;
+      let chimeTimer = null;
+      let padNodes = [];
+      const musicBtn = document.getElementById('ambient-music-toggle');
+      const musicLabel = document.getElementById('music-label');
+
+      const notes = [261.63, 293.66, 329.63, 392.00, 440.00, 493.88, 523.25, 587.33];
+      const pattern = [0, 2, 4, 6, 7, 6, 4, 2, 1, 3, 4, 5, 4, 2, 0];
+      let step = 0;
+
+      function startAmbientMusic() {
+        if (isPlaying) return;
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          isPlaying = true;
+          musicBtn.classList.add('is-playing');
+          musicLabel.textContent = 'Music On';
+
+          const now = audioCtx.currentTime;
+          [130.81, 196.00].forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = idx === 0 ? 'sine' : 'triangle';
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(idx === 0 ? 0.022 : 0.012, now + 1.8);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            padNodes.push({ osc, gain });
+          });
+
+          const playPluck = (freq) => {
+            if (!audioCtx || !isPlaying) return;
+            const t = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.0001, t);
+            gain.gain.linearRampToValueAtTime(0.025, t + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + 2.4);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + 2.5);
+          };
+
+          playPluck(notes[pattern[0]]);
+          step = 1;
+          chimeTimer = setInterval(() => {
+            playPluck(notes[pattern[step % pattern.length]]);
+            step++;
+          }, 1500);
+        } catch (err) {}
+      }
+
+      function stopAmbientMusic() {
+        isPlaying = false;
+        musicBtn.classList.remove('is-playing');
+        musicLabel.textContent = 'Music Off';
+        if (chimeTimer) {
+          clearInterval(chimeTimer);
+          chimeTimer = null;
+        }
+        if (audioCtx && padNodes.length) {
+          const now = audioCtx.currentTime;
+          padNodes.forEach(({ osc, gain }) => {
+            try {
+              gain.gain.cancelScheduledValues(now);
+              gain.gain.setValueAtTime(gain.gain.value, now);
+              gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.8);
+              osc.stop(now + 0.85);
+            } catch (e) {}
+          });
+          padNodes = [];
+        }
+      }
+
+      musicBtn.addEventListener('click', () => {
+        if (isPlaying) stopAmbientMusic();
+        else startAmbientMusic();
+      });
+
+      /* -------------------------------------------------------------------
+         5. SCROLL REVEAL OBSERVER
+      -------------------------------------------------------------------- */
+      const revealEls = document.querySelectorAll('.reveal-section');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach((el) => observer.observe(el));
+
+      /* -------------------------------------------------------------------
+         6. VENUE IMAGE FALLBACK CHAIN (LOADS ATTACHED FILE FOR EVERY GUEST)
+      -------------------------------------------------------------------- */
+      const venueImgEl = document.getElementById('venue-illustration-img');
+      if (venueImgEl) {
+        const venueSources = [
+          'Gemini_Generated_Image_hb5odqhb5odqhb5o(1).jpeg',
+          'Gemini_Generated_Image_hb5odqhb5odqhb5o_2.jpeg',
+          'Gemini_Generated_Image_hb5odqhb5odqhb5o.jpeg',
+          'venue-st-laurn.jpg',
+          'venue-st-laurn.jpeg',
+          'venue-st-laurn.png',
+          'https://placehold.co/640x480/FFFDF8/4B081B?text=St+Laurn+Meditation+%26+Spa'
+        ];
+        let vIdx = 0;
+        venueImgEl.onerror = () => {
+          vIdx++;
+          if (vIdx < venueSources.length) {
+            venueImgEl.src = venueSources[vIdx];
+          } else {
+            venueImgEl.onerror = null;
+          }
+        };
+      }
+    })();
+  </script>
+</body>
+</html>
