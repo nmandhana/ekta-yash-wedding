@@ -733,8 +733,15 @@
       box-shadow:
         0 28px 90px rgba(0, 0, 0, 0.72),
         0 0 0 1px rgba(228, 197, 128, 0.25);
-      overflow-x: hidden;
+      /* IMPORTANT: never use overflow-x:hidden here. It forces overflow-y:auto, turning this
+         wrapper into its own scroll container that swallows wheel/touch scrolling (page "stuck").
+         Horizontal clipping is already done by <body>; clip does it without creating a scroller. */
+      overflow: visible;
       transition: opacity 1s cubic-bezier(0.33, 0, 0.2, 1);
+    }
+
+    @supports (overflow: clip) {
+      .invite-shell { overflow-x: clip; overflow-y: visible; }
     }
 
     body.invite-pending .invite-shell {
@@ -804,7 +811,9 @@
       height: 100%;
       z-index: 15;
       cursor: none;
-      touch-action: none;
+      /* pan-y: a vertical swipe starting on the photo still scrolls the page;
+         horizontal scrubbing with the coin still scratches. */
+      touch-action: pan-y;
       transition: opacity 0.65s ease;
     }
     #scratch-canvas.is-cleared {
